@@ -3,7 +3,7 @@ name: Deploy Portfolio
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,14 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+      - uses: oven-sh/setup-bun@v2
 
-      - run: npm ci
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
-      - run: npm run build
+      - name: Build website
+        run: bun run build
 
       - uses: actions/upload-pages-artifact@v3
         with:
